@@ -1,97 +1,119 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 	<title>BarNet - Iniciar Sesión</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 	<meta http-equiv="pragma" content="no-cache" />
 	<meta http-equiv="expires" content="-1" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-	
-	<script src="JS/jquery.min.js"></script>
-	<script src="JS/bootstrap.min.js"></script>
+
 	<link rel="stylesheet" href="CSS/bootstrap.min.css">
 	<link rel="stylesheet" type="text/css" href="CSS/style.css">
 </head>
+
 <body>
-
-	$(if chap-id)
-	<form name="sendin" action="$(link-login-only)" method="post">
-		<input type="hidden" name="username" />
-		<input type="hidden" name="password" />
-		<input type="hidden" name="dst" value="$(link-orig)" />
-		<input type="hidden" name="popup" value="true" />
-	</form>
-	
-	<script type="text/javascript" src="/md5.js"></script>
-	<script type="text/javascript">
-	    function doLogin() {
-			document.sendin.username.value = document.login.username.value.trim();
-			document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-			document.sendin.submit();
-			return false;
-	    }
-	</script>
-	$(endif)
-
 	<div class="container">
 		<div class="d-flex justify-content-center h-100">
 			<div class="card">
-				
+
 				<!-- Encabezado y Logo -->
 				<div class="card-header text-center">
 					<img src="img/logo.png" alt="INTERNET X FICHAS" class="responsive-img logo-img">
 					<h3>BarNet</h3>
 				</div>
-				
+
 				<!-- Cuerpo de la Tarjeta -->
 				<div class="card-body">
-					<form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+					<form id="form" name="login" action="$(link-login-only)" method="post">
 						<input type="hidden" name="dst" value="$(link-orig)" />
 						<input type="hidden" name="popup" value="true" />
 
+						<div id="campo-vacio" class="input-group d-none">
+							<div class="alert alert-warning w-100">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+									class="bi bi-info-circle" viewBox="0 0 16 16">
+									<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+									<path
+										d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+								</svg>
+								<span class="ms-1 fst-italic">
+									Debes ingresar un nombre de usuario para poder iniciar sesión.
+								</span>
+							</div>
+						</div>
+
 						<!-- Campo Usuario -->
 						<div class="input-group form-group">
-							<div class="input-group-prepend">
-								<span class="input-group-text">
-									<svg class="icon-svg" viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg>
+							<div class="input-group mb-4">
+								<span class="input-group-text bg-warning">
+									<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+										<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+										<path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+									</svg>
 								</span>
+
+								<input id="username" name="username" type="text" class="form-control"
+									placeholder="Usuario" />
 							</div>
-							<input name="username" type="text" class="form-control" placeholder="Usuario" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '');" required>
 						</div>
 
-						<!-- Campo Contraseña con botón de Ojito -->
+						<!-- Campo Contraseña -->
 						<div class="input-group form-group">
-							<div class="input-group-prepend">
-								<span class="input-group-text">
-									<svg class="icon-svg" viewBox="0 0 512 512"><path d="M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17v80c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24V448h40c13.3 0 24-10.7 24-24V384h40c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"/></svg>
+							<div class="input-group mb-4">
+								<span class="input-group-text bg-warning">
+									<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-lock-fill" viewBox="0 0 16 16">
+										<path fill-rule="evenodd" d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4m0 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3"/>
+									</svg>
 								</span>
-							</div>
-							<input id="passInput" name="password" type="password" class="form-control" placeholder="Contraseña" required>
-							<div class="input-group-append">
-								<span class="input-group-text toggle-pass" onclick="togglePassword()" title="Mostrar/Ocultar">
-									<svg id="eyeOpen" class="icon-svg" viewBox="0 0 576 512"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
+
+								<input id="password" name="password" type="password" class="form-control"
+									placeholder="Contraseña" />
+
+								<span id="toggle-pass" class="input-group-text toggle-pass" title="Mostrar/Ocultar">
+									<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+										class="bi bi-eye-slash-fill" viewBox="0 0 16 16">
+										<path
+											d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7 7 0 0 0 2.79-.588M5.21 3.088A7 7 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474z" />
+										<path
+											d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12z" />
+									</svg>
+									<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+										class="bi bi-eye-fill d-none" viewBox="0 0 16 16">
+										<path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
+										<path
+											d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+									</svg>
 								</span>
 							</div>
 						</div>
 
-						<!-- Botón Entrar -->
-						<div class="form-group mb-1">
-							<input type="submit" value="Entrar" class="btn login_btn">
+						<!-- Botón de inicio  -->
+						<div class="form-group mb-3">
+							<button class="btn btn-warning btn-main">
+								<span>
+									Entrar
+								</span>
+								<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-door-open-fill" viewBox="0 0 16 16">
+									<path d="M1.5 15a.5.5 0 0 0 0 1h13a.5.5 0 0 0 0-1H13V2.5A1.5 1.5 0 0 0 11.5 1H11V.5a.5.5 0 0 0-.57-.495l-7 1A.5.5 0 0 0 3 1.5V15zM11 2h.5a.5.5 0 0 1 .5.5V15h-1zm-2.5 8c-.276 0-.5-.448-.5-1s.224-1 .5-1 .5.448.5 1-.224 1-.5 1"/>
+								</svg>
+							</button>
 						</div>
 					</form>
 
 					<!-- Nota de Seguridad de Sesión Única -->
-					<div class="info-nota">
-						<b>Uso personal:</b> Tu ficha permite 1 equipo activo a la vez. Si ingresas en otro dispositivo, el anterior se desconectará automáticamente.
+					<div class="info-nota fst-italic">
+						<b>Uso personal:</b> Tu ficha permite 1 equipo activo a la vez. Si ingresas en otro dispositivo,
+						el anterior se desconectará automáticamente.
 					</div>
 
-					$(if trial == 'yes')
-					<div class="text-center mt-3">
-						<a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)" class="btn btn-sm btn-outline-warning font-weight-bold">
+					<!-- Enlace de prueba gratis -->
+					<div id="trial" class="text-center mt-3 mb-4 d-none">
+						<a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
+							class="btn btn-sm btn-outline-warning p-2 text-uppercase fw-bold">
 							Probar Gratis
 						</a>
 					</div>
-					$(endif)
 
 					<!-- Banner Punto de Venta -->
 					<div class="notice-banner">
@@ -101,7 +123,7 @@
 					<!-- Tabla de Planes -->
 					<div class="section-title">NUESTROS PLANES</div>
 					<div class="table-planes">
-						<table class="table table-hover table-sm">
+						<table class="table table-striped">
 							<thead>
 								<tr>
 									<th>DURACIÓN</th>
@@ -138,43 +160,124 @@
 				</div>
 			</div>
 		</div>
+	</div>
 
-		<!-- Modal de Error -->
-		$(if error)
-		<div class="modal fade" id="myModal">
-			<div class="modal-dialog modal-sm modal-dialog-centered">
-				<div class="modal-content">
-					<div class="modal-header alert-danger">
-						<h4 class="modal-title">Aviso</h4>
-						<button type="button" class="close" data-dismiss="modal">&times;</button>
-					</div>
-					<div class="modal-body text-center font-weight-bold text-dark">
-						$(error)
-					</div>
+	<!-- Modal -->
+	<div class="modal fade" id="modalError" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+		aria-labelledby="modalErrorLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header bg-danger text-white">
+					<h1 class="modal-title fs-5" id="modalErrorLabel">
+						Aviso
+					</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body mb-3">
+					Error: <span class="fw-bold text-danger">$(error)</span>.
 				</div>
 			</div>
 		</div>
-		$(endif)
-
 	</div>
 
-	<script type="text/javascript">
-		document.login.username.focus();
+	<div class="d-none">
+		<script src="JS/bootstrap.bundle.min.js"></script>
 
-		function togglePassword() {
-			var x = document.getElementById("passInput");
-			if (x.type === "password") {
-				x.type = "text";
-			} else {
-				x.type = "password";
+		$(if chap-id)
+		<form name="sendin" action="$(link-login-only)" method="post">
+			<input type="hidden" name="username" />
+			<input type="hidden" name="password" />
+			<input type="hidden" name="dst" value="$(link-orig)" />
+			<input type="hidden" name="popup" value="true" />
+		</form>
+
+		<script type="text/javascript" src="JS/md5.js"></script>
+
+		<script type="text/javascript">
+			function doLogin(usr_value, pass_value) {
+				document.sendin.username.value = usr_value;
+ 
+				document.sendin.password.value = hexMD5('$(chap-id)' + pass_value + '$(chap-challenge)');
+				document.sendin.submit();
+				return false;
 			}
-		}
+		</script>
+		$(endif)
 
-		$(document).ready(function() {
-			$(if error)
-			$("#myModal").modal("show");
-			$(endif)
-		});
-	</script>
+		<script>
+			const parametros = {
+				error: false,
+				mensajeError: "",
+				prueba: false,
+			}
+		</script>
+
+		$(if error)
+		<script>
+			parametros.error = true;
+			parametros.mensajeError = "$(error)";
+		</script>
+		$(endif)
+
+		$(if trial == 'yes')
+		<script>
+			parametros.prueba = true;
+		</script>
+		$(endif)
+
+		<script>
+			if (parametros.error) {
+				const modal_error = document.getElementById('modalError');
+				bootstrap.Modal.getOrCreateInstance(modal_error).show();
+			}
+
+			if (parametros.prueba) {
+				document.getElementById('trial').classList.remove('d-none');
+			}
+
+			document.addEventListener('DOMContentLoaded', function () {
+				const formulario = document.getElementById('form');
+				const usuario = document.getElementById('username');
+				const contrasena = document.getElementById('password');
+				const campo_vacio = document.getElementById("campo-vacio");
+				const mostrar_ocultar = document.getElementById("toggle-pass");
+				const ocultar = document.querySelector('.bi-eye-fill');
+				const mostrar = document.querySelector('.bi-eye-slash-fill');
+
+				usuario.value = '';
+
+				usuario.addEventListener("input", function () {
+					this.value = this.value.replace(/[^a-zA-Z0-9_-]/g, "");
+				});
+
+				mostrar_ocultar.addEventListener('click', function () {
+					if(!mostrar.classList.contains('d-none') && ocultar.classList.contains('d-none')) {
+						mostrar.classList.add('d-none');
+						ocultar.classList.remove('d-none');
+						contrasena.setAttribute('type', 'text');
+					} else {
+						ocultar.classList.add('d-none');
+						mostrar.classList.remove('d-none');
+						contrasena.setAttribute('type', 'password');
+					}
+				});
+
+				formulario.addEventListener('submit', function (evento) {
+					evento.preventDefault();
+
+					if ((usuario.value.length <= 0) && (contrasena.value.length <= 0)) {
+						if (campo_vacio.classList.contains('d-none')) {
+							campo_vacio.classList.remove('d-none');
+
+							setTimeout(() => {
+								campo_vacio.classList.add('d-none');
+							}, 3000);
+						}
+					} else { doLogin(usuario.value, contrasena.value); }
+				});
+			});
+		</script>
+	</div>
 </body>
+
 </html>
